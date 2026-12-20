@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TASKY. — Task Tracker</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="tasky-wrapper mx-auto px-3 px-sm-4 py-4 py-md-5">
+      <!-- Header -->
+      <header class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="brand-text mb-0">TASKY<span>.</span></h1>
+          <p class="brand-subtitle mb-0 mt-1">
+            Manage your daily tasks and track productivity.
+          </p>
+        </div>
+
+        <button
+          id="themeBtn"
+          type="button"
+          class="btn theme-toggle-btn p-2 border-0 bg-transparent"
+          aria-label="Toggle dark mode"
+        >
+          <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav
+        class="tasky-tabs d-flex rounded-pill p-1 mb-4"
+        aria-label="Main navigation"
+      >
+        <a
+          id="trackerTab"
+          href="#"
+          class="tasky-tab active flex-fill text-center text-decoration-none rounded-pill"
+          aria-current="page"
+        >
+          Task Tracker
+        </a>
+        <a
+          id="reportTab"
+          href="#"
+          class="tasky-tab flex-fill text-center text-decoration-none rounded-pill"
+        >
+          Daily Report
+        </a>
+      </nav>
+
+      <!-- ========== Task Tracker Page ========== -->
+      <div id="trackerPage">
+        <!-- New Task Card -->
+        <section
+          class="new-task-card card border mb-5"
+          aria-labelledby="newTaskHeading"
+        >
+          <div class="card-body p-4">
+            <h2 id="newTaskHeading" class="section-title mb-4">New Task</h2>
+
+            <form
+              id="taskForm"
+              class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 gap-md-3"
+            >
+              <div class="flex-grow-1">
+                <label for="taskInput" class="visually-hidden"
+                  >Task description</label
+                >
+                <input
+                  type="text"
+                  id="taskInput"
+                  class="form-control tasky-input"
+                  placeholder="What are you working on?"
+                />
+              </div>
+
+              <div class="tasky-select-wrap">
+                <label for="taskCategory" class="visually-hidden"
+                  >Task category</label
+                >
+                <select id="taskCategory" class="form-select tasky-select">
+                  <option value="">Select option</option>
+                  <option value="Meeting">Meeting</option>
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="btn add-task-btn d-inline-flex align-items-center justify-content-center gap-2"
+              >
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Add Task</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Today's Tasks Section -->
+        <section aria-labelledby="todaysTasksHeading">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 id="todaysTasksHeading" class="section-title mb-0">
+              Today's Tasks
+            </h2>
+            <button
+              id="clearBtn"
+              type="button"
+              class="btn btn-link clear-completed-btn p-0 text-decoration-none"
+            >
+              Clear Completed
+            </button>
+          </div>
+
+          <!-- Task List -->
+          <div id="taskList" class="d-flex flex-column gap-3"></div>
+        </section>
+      </div>
+
+      <!-- ========== Daily Report Page ========== -->
+      <div id="reportPage" class="d-none">
+        <!-- Stats -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <div class="stat-card card border">
+              <div
+                class="card-body d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="stat-label mb-1">Total Time Tracked</p>
+                  <h3 id="statTime" class="stat-value mb-0">00:00:00</h3>
+                </div>
+                <span class="stat-icon"><i class="fa-regular fa-clock"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="stat-card card border">
+              <div
+                class="card-body d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="stat-label mb-1">Total Tasks</p>
+                  <h3 id="statTotal" class="stat-value mb-0">0</h3>
+                </div>
+                <span class="stat-icon"
+                  ><i class="fa-regular fa-folder"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="stat-card card border">
+              <div
+                class="card-body d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="stat-label mb-1">Completed Tasks</p>
+                  <h3 id="statDone" class="stat-value mb-0">0</h3>
+                </div>
+                <span class="stat-icon"
+                  ><i class="fa-regular fa-circle-check"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <div class="chart-card card border">
+              <div class="card-body p-4">
+                <h3 class="chart-title">Time Per Task</h3>
+                <p class="stat-label">
+                  Breakdown of time spent on individual tasks
+                </p>
+                <div class="chart-box">
+                  <canvas id="barChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="chart-card card border">
+              <div class="card-body p-4">
+                <h3 class="chart-title">Time By Category</h3>
+                <p class="stat-label">
+                  Distribution of focus across categories
+                </p>
+                <div class="chart-box">
+                  <canvas id="pieChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
