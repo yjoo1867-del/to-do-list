@@ -1,5 +1,3 @@
-// add task - render tasks - toggle check box - delete task - timer - report - theme
-
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 const taskCategory = document.getElementById("taskCategory");
@@ -12,14 +10,12 @@ const reportTab = document.getElementById("reportTab");
 const trackerPage = document.getElementById("trackerPage");
 const reportPage = document.getElementById("reportPage");
 
-// tasks are saved in localStorage so they stay after refresh
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let runningId = null;
 let timerInterval = null;
 let barChart = null;
 let pieChart = null;
 
-// colors of each category in the doughnut chart
 const categoryColors = {
   Work: "#fbbf24",
   Study: "#22c55e",
@@ -32,7 +28,6 @@ function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// 65 seconds => 00:01:05
 function formatTime(totalSeconds) {
   const h = Math.floor(totalSeconds / 3600);
   const m = Math.floor((totalSeconds % 3600) / 60);
@@ -47,7 +42,6 @@ function formatTime(totalSeconds) {
   );
 }
 
-// Add Task
 taskForm.addEventListener("submit", function (e) {
   e.preventDefault();
 
@@ -76,7 +70,6 @@ taskForm.addEventListener("submit", function (e) {
   renderTasks();
 });
 
-// Delete Task
 function deleteTask(id) {
   if (runningId === id) {
     stopTimer();
@@ -90,13 +83,11 @@ function deleteTask(id) {
   renderTasks();
 }
 
-// Check / Uncheck Task
 function toggleTask(id) {
   tasks.forEach(function (task) {
     if (task.id === id) {
       task.completed = !task.completed;
 
-      // stop the timer if the task is completed
       if (task.completed && runningId === id) {
         stopTimer();
       }
@@ -107,7 +98,6 @@ function toggleTask(id) {
   renderTasks();
 }
 
-// Clear Completed: deletes every task that has a check mark
 clearBtn.addEventListener("click", function () {
   tasks = tasks.filter(function (task) {
     if (task.completed && runningId === task.id) {
@@ -120,16 +110,14 @@ clearBtn.addEventListener("click", function () {
   renderTasks();
 });
 
-// Timer
+
 function toggleTimer(id) {
-  // if the same task is running => pause it
   if (runningId === id) {
     stopTimer();
     renderTasks();
     return;
   }
 
-  // stop any other running task, then start this one
   stopTimer();
   runningId = id;
 
@@ -158,7 +146,6 @@ function stopTimer() {
 }
 
 function renderTasks() {
-  // Tasks length = 0 << empty state
   if (tasks.length === 0) {
     taskList.innerHTML = `<p class='text-center my-4 text-muted'>No Tasks Yet, Add your first Task!</p>`;
     return;
@@ -166,7 +153,6 @@ function renderTasks() {
 
   let html = "";
 
-  // render tasks if length > 0
   tasks.forEach(function (task) {
     const isRunning = runningId === task.id;
 
@@ -316,7 +302,6 @@ function renderReport() {
     },
   });
 
-  // Doughnut chart: time per category
   const categoryTotals = {};
 
   tasks.forEach(function (task) {
@@ -332,7 +317,7 @@ function renderReport() {
     return categoryColors[name] || "#94a3b8";
   });
 
-  // no time tracked yet => show an empty gray ring instead of nothing
+
   if (totalSeconds === 0) {
     pieLabels = ["No time tracked yet"];
     pieData = [1];
@@ -378,7 +363,7 @@ function renderReport() {
   });
 }
 
-// Dark Mode
+
 function applyTheme(isDark) {
   const icon = themeBtn.querySelector("i");
 
@@ -399,7 +384,6 @@ themeBtn.addEventListener("click", function () {
   const isDark = !document.body.classList.contains("dark-mode");
   applyTheme(isDark);
 
-  // redraw charts with the new colors if the report is open
   if (!reportPage.classList.contains("d-none")) {
     renderReport();
   }
